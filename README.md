@@ -7,7 +7,8 @@
 
 - 원본 영상: [YouTube](https://youtu.be/-hc8B8WA8MA) (약 64분, 2026년 4월경 Claude Code v2.1.116 화면으로 녹화)
 - 최신화 기준: **2026년 12월 7일, Claude Code v2.1.337** 공식 문서
-- 형식: 단일 `index.html` 파일 (이미지 내장, 설치 불필요, 오프라인에서도 열림)
+- 형식: 웹 버전은 `index.html` + CSS/JS/이미지 분리 구조 (가벼운 첫 로딩, 장별 이미지 지연 로딩)
+- 오프라인 버전: [Releases v1.0.0](https://github.com/hey-bernard/claude-code-course/releases/tag/v1.0.0)의 단일 HTML 파일 (이미지 내장, 내려받아 더블클릭)
 
 ---
 
@@ -129,9 +130,23 @@
 
 ## 사용 방법
 
-- 웹: https://hey-bernard.github.io/claude-code-course/
-- 로컬: 이 저장소의 `index.html`을 내려받아 브라우저로 열기 (외부 의존성 없음)
+- **웹:** https://hey-bernard.github.io/claude-code-course/
+- **오프라인 (파일 하나):** [Releases](https://github.com/hey-bernard/claude-code-course/releases/latest)에서 `claude-code-course-offline.html`을 내려받아 더블클릭
+- **로컬 (저장소 그대로):** 저장소를 내려받아(Code → Download ZIP) 폴더 구조를 유지한 채 `index.html` 열기
 - 키보드 ←/→로 장 이동, 이미지 클릭 시 확대, 코드 블록에 복사 버튼
+
+## 저장소 구조
+
+```
+claude-code-course/
+├── index.html        # 본문 (약 80KB): 13개 장, 퀴즈
+├── css/style.css     # 디자인
+├── js/app.js         # 장 이동, 모션 그래픽, 퀴즈 동작
+└── images/           # 영상 캡처 22장 (해당 장을 열 때만 로딩)
+```
+
+- 글을 고칠 때는 `index.html`, 디자인은 `css/style.css`, 동작은 `js/app.js`만 수정하면 됩니다. 커밋 후 1~2분 뒤 사이트에 반영돼요.
+- 첫 화면에서 받는 용량은 약 120KB(본문, CSS, JS)이고, 이미지는 그 장을 열 때만 받습니다. 예전 단일 파일(약 1.6MB) 대비 첫 로딩이 크게 가벼워졌어요.
 
 ## 출처와 참고
 
