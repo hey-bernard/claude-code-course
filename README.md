@@ -1,14 +1,22 @@
 # Claude Code 완전 정복: AI 에이전트 팀 만들기 입문 강좌
 
-> 프롬프트 한 줄에서 시작해 스킬, 훅, 서브에이전트, 에이전트 팀까지.
-> Anthropic Claude Code 팀 엔지니어 Lydia의 64분 워크숍을 입문자 눈높이로 다시 풀어 쓴 **인터랙티브 HTML 강좌**입니다.
+> **이 자료로 배우는 것:** Claude Code를 내 프로젝트에 맞게 설정하고, AI 에이전트에게 일을 나눠 맡기는 법
+>
+> Anthropic Claude Code 팀 Lydia Hallie의 워크숍(64분 편집본)을 입문자 눈높이로 다시 풀어 쓴 **인터랙티브 HTML 강좌**입니다.
 
 **강좌 바로 보기: https://hey-bernard.github.io/claude-code-course/**
 
-- 원본 영상: [YouTube](https://youtu.be/-hc8B8WA8MA) (약 64분, 2026년 4월경 Claude Code v2.1.116 화면으로 녹화)
-- 최신화 기준: **2026년 12월 7일, Claude Code v2.1.337** 공식 문서
-- 형식: 웹 버전은 `index.html` + CSS/JS/이미지 분리 구조 (가벼운 첫 로딩, 장별 이미지 지연 로딩)
-- 오프라인 버전: [Releases v1.0.0](https://github.com/hey-bernard/claude-code-course/releases/tag/v1.0.0)의 단일 HTML 파일 (이미지 내장, 내려받아 더블클릭)
+| 강의 정보 | |
+| --- | --- |
+| 원 강의 | Lydia Hallie, "Claude Code Deep Dive" 라이브 워크숍 · **2026년 4월 21일** · [Frontend Masters](https://frontendmasters.com/workshops/advanced-claude-code/) |
+| 정식 강좌 | [Master.dev 무료 강좌 "Claude Code"](https://master.dev/courses/claude-code) (16개 레슨, 약 1시간 56분, 2026년 5월 공개) |
+| 따라가는 영상 | **[한국어 더빙판](https://youtu.be/f2hQD7dil2s)** (64분 22초, 2026.10.06 게시) · [영어 원본 편집본](https://youtu.be/-hc8B8WA8MA) (2026.10.01 게시) |
+| 버전 | 녹화 당시 Claude Code v2.1.116 → **2026년 12월 7일, v2.1.337** 공식 문서 기준으로 보강 |
+
+- 본문의 `▶ 시각` 버튼은 한국어 더빙판으로 연결됩니다. 더빙판은 원본과 길이, 구간이 같아 시각이 그대로 맞습니다.
+- YouTube 영상 설명에는 원 강의 출처가 없지만, 강사 본인, 진행자 호칭("Mark"), 첫 인사("이 강좌를 만든 이유는…"), 다루는 순서가 Master.dev 강좌와 일치해 그 워크숍의 편집본으로 판단했습니다.
+- 형식: 웹 버전은 `index.html` + CSS/JS/이미지 분리 구조 / 오프라인 버전은 [Releases](https://github.com/hey-bernard/claude-code-course/releases/latest)의 단일 HTML 파일
+- 콘텐츠 작성·업데이트 규칙: [GUIDELINES.md](GUIDELINES.md)
 
 ---
 
@@ -16,9 +24,9 @@
 
 | 특징 | 설명 |
 | --- | --- |
-| 장별 분할 구조 | 13개 장을 왼쪽 목차나 키보드 ←/→로 이동. 주소 끝에 `#ch8`처럼 붙이면 해당 장으로 바로 이동 |
+| 장별 분할 구조 | 첫 화면의 본문 목차, 왼쪽 목차, 키보드 ←/→로 이동. 주소 끝에 `#ch8`처럼 붙이면 해당 장으로 바로 이동 |
 | 영상 장면 캡처 | 원본 영상의 핵심 장면 22장. 클릭하면 크게 보기 |
-| 타임스탬프 링크 | 본문 곳곳의 `▶ 33:10` 버튼을 누르면 원본 영상의 그 지점이 열림 |
+| 타임스탬프 링크 | 본문 곳곳의 `▶ 33:10` 버튼을 누르면 한국어 더빙 영상의 그 지점이 열림 |
 | 모션 그래픽 | 에이전틱 루프, 컨텍스트 시뮬레이터, 스킬 로딩, 훅 생명주기, 서브에이전트 위임, 에이전트 팀 메시지 흐름 등 직접 조작하는 애니메이션 |
 | 확인 퀴즈 | 장별 미니 퀴즈와 최종 퀴즈 총 15문제, 해설 포함 |
 | 최신 업데이트 표시 | 영상 이후 달라진 내용을 보라색 "최신 업데이트" 박스 19곳에 표시. 마지막 장에 변경 총정리 |
@@ -150,7 +158,8 @@ claude-code-course/
 
 ## 출처와 참고
 
-- 원본 강의: [Anthropic Engineer Reveals How to Build AI Agent Teams with Loops & Graphs](https://youtu.be/-hc8B8WA8MA) (영상 제목과 달리 실제 내용은 Claude Code 워크숍)
+- 원 강의: Lydia Hallie, "Claude Code Deep Dive" (Frontend Masters, 2026.04.21) / [Master.dev 강좌](https://master.dev/courses/claude-code)
+- 한국어 더빙판: [YouTube](https://youtu.be/f2hQD7dil2s) · 영어 원본 편집본: [Anthropic Engineer Reveals How to Build AI Agent Teams with Loops & Graphs](https://youtu.be/-hc8B8WA8MA) (영상 제목과 달리 실제 내용은 Claude Code 워크숍)
 - 최신화 근거: [Claude Code 공식 문서](https://code.claude.com/docs) (Skills, Hooks, Subagents, Agent teams, Memory, Model config, Commands, Plugins, Permission modes), 공식 변경 기록
 - 영상 캡처 이미지의 저작권은 원저작자에게 있으며, 이 강좌는 학습 목적의 요약 자료입니다.
 - Claude Code는 거의 매주 업데이트되므로, 실제 사용 시 `/release-notes`와 공식 문서로 최신 내용을 확인하세요.
