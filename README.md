@@ -112,6 +112,7 @@
 - 안전: auto 모드 분류기(위험 명령 89% 차단, 사람 14%) → 그래도 되돌릴 수 없는 일은 **deny 규칙** → 실행 중 닿는 곳은 **샌드박스**(Windows는 WSL2 필요) → 가장 확실한 건 **클라우드 세션**.
 - 검증: 통과/실패가 나오는 확인 지점, 훅 세 지점(PostToolUse, TaskCompleted, Stop), **exit 2여야 Claude가 고치러 돌아감**.
 - 여러 세션: CI 자동 수정, 위험도별 리뷰 인원, 오케스트레이터(Claude Code Projects, 공개 베타)와 역할별 모델(Fable, Opus 5.5).
+- **최신 버전 검증(2026-12-08, v2.1.337 기준):** auto 모드 검사가 서버 측 검토로 이동 중, `/auto-mode-setup`으로 설정 초안 작성(autoMode는 사용자 설정에서만 읽음), deny 규칙은 v2.1.325 이상 권장, `/autofix-pr`, Projects의 Coordinator/Threads 모델 설정.
 
 ### 12. 총정리와 퀴즈 ([바로가기](https://hey-bernard.github.io/claude-code-course/#ch12))
 - 기능별 비교표 (정의, 쓸 때, 위치, 컨텍스트 비용), 상황별 기능 추천 도우미, 최종 퀴즈.
