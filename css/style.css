@@ -288,3 +288,20 @@ svg text{font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
 .ex-log{background:var(--code);color:var(--codeink);border-radius:12px;padding:10px 14px;font-family:Consolas,monospace;font-size:13px;min-height:150px}
 .ex-log div{padding:2px 0}.ex-log .g{color:#9fd49a}.ex-log .r{color:#f0a097}.ex-log .a{color:#f2cf73}
 @media (max-width:640px){.road{grid-template-columns:1fr 1fr}.mv-head,.mv-row{grid-template-columns:72px 1fr}.mv-head{grid-template-columns:72px repeat(4,1fr)}.mv-chip{font-size:10.5px}.gt-lane,.ex-line{grid-template-columns:1fr 1fr}.gt-dot{display:none}}
+
+/* v1.3.0 */
+.lv{display:inline-block;font-style:normal;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;letter-spacing:0;line-height:1.7;white-space:nowrap}
+.lv-1{background:var(--green-soft);color:#4d5f37}.lv-2{background:#eef3e0;color:#5f6b2a}.lv-3{background:var(--amber-soft);color:#7a5f10}.lv-4{background:#fbe6d6;color:#9a4f22}.lv-5{background:#f8e1de;color:#a43b32}.lv-0{background:#f3eefc;color:#5b3fa8}
+.eyebrow .lv{margin-left:10px;vertical-align:1px;text-transform:none}
+.btoc a{position:relative}.btoc a .lv{position:absolute;top:8px;right:10px}
+.btoc a>span:nth-child(2){padding-right:58px}
+.btoc a.rec{border-color:var(--clay);background:var(--clay-soft);box-shadow:0 0 0 2px var(--clay-soft)}
+.btoc a.part{border-style:dashed}
+.btoc a.dim{opacity:.38}
+.lv-legend{display:flex;gap:6px;flex-wrap:wrap;margin:-16px 0 28px;font-size:12px}
+.lvkey{display:inline-flex;gap:6px;align-items:center;margin-left:6px;font-size:12.5px;color:var(--sub)}
+.lvkey i{display:inline-block;width:14px;height:10px;border-radius:3px;border:1.5px solid var(--line);margin-left:6px}
+.lvkey .k-rec{background:var(--clay-soft);border-color:var(--clay)}.lvkey .k-part{border-style:dashed;border-color:var(--sub)}.lvkey .k-dim{opacity:.4}
+.prereq h3{margin:0 0 10px}.prereq ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}.prereq li{margin:4px 0}
+.pq-h{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--clay-soft);color:var(--clay)}
+.prereq .grid2>div:last-child .pq-h{background:var(--blue-soft);color:#2f5f8f}
