@@ -336,5 +336,5 @@ chs.forEach(c=>{const e=c.querySelector('.eyebrow');if(e&&c.dataset.level){const
   .catch(()=>{});
 })();
 /* start */
-const m=location.hash.match(/^#ch(\d+)/);show(m?+m[1]:0);if(!m&&location.hash.length>1)goAnchor(decodeURIComponent(location.hash.slice(1)));
+const h0=location.hash,m=h0.match(/^#ch(\d+)/);show(m?+m[1]:0);if(!m&&h0.length>1){try{history.replaceState(null,'',h0);}catch(e){}setTimeout(()=>goAnchor(decodeURIComponent(h0.slice(1))),60);}
 })();
