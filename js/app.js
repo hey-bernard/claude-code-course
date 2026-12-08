@@ -18,8 +18,10 @@ const chs=$$('section.ch'), toc=$('#toc');
 const store={get(){try{return JSON.parse(localStorage.getItem('ccCourseVisited')||'[]')}catch(e){return []}},set(v){try{localStorage.setItem('ccCourseVisited',JSON.stringify(v))}catch(e){}}};
 const visited=new Set(store.get());
 chs.forEach((c,i)=>{const li=document.createElement('li');li.innerHTML=`<a href="#ch${i}"><span class="n">${i}</span><span>${c.dataset.title}<small>${c.dataset.sub}</small></span></a>`;toc.appendChild(li);});
+/* ===== 난이도 표시와 수준 선택 ===== */
+function lvCls(l){return {'입문':'lv-1','입문~중급':'lv-2','중급':'lv-3','중급~고급':'lv-4','고급':'lv-5','전체':'lv-0'}[l]||'lv-0';}
 const btoc=$('#bodyToc');
-if(btoc){chs.forEach((c,i)=>{const a=document.createElement('a');a.href='#ch'+i;if(i===chs.length-1)a.className='new';a.innerHTML=`<span class="n">${i}</span><span>${c.dataset.title}<small>${c.dataset.sub}</small></span>`;btoc.appendChild(a);});
+if(btoc){chs.forEach((c,i)=>{const a=document.createElement('a');a.href='#ch'+i;if(i===chs.length-1)a.className='new';a.innerHTML=`<span class="n">${i}</span><span>${c.dataset.title}<small>${c.dataset.sub}</small></span>`+(c.dataset.level?`<em class="lv ${lvCls(c.dataset.level)}">${c.dataset.level}</em>`:'');btoc.appendChild(a);});
   btoc.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();show(+a.getAttribute('href').slice(3));});}
 const inits={};
 let cur=-1;
@@ -301,6 +303,22 @@ $$('a.fnref').forEach(a=>a.onclick=e=>{e.preventDefault();const t=$('#'+a.datase
   });
 })();
 
+
+/* ===== 장 제목 옆 난이도, 수준별 읽는 순서 ===== */
+chs.forEach(c=>{const e=c.querySelector('.eyebrow');if(e&&c.dataset.level){const s=document.createElement('span');s.className='lv '+lvCls(c.dataset.level);s.textContent='난이도 '+c.dataset.level;e.appendChild(s);}});
+(function(){
+  const P=[
+    {rec:[0],part:[1,2,3],t:'<b>개념부터:</b> 0장에서 에이전틱 루프와 정신 모델을 이해하고, 1~3장은 "이런 원리구나" 하고 가볍게 읽어 보세요. 실습은 터미널과 git 기초를 익힌 뒤가 좋아요. 터미널이 부담스럽다면 Claude 데스크톱 앱의 Code 탭으로 시작할 수도 있어요.'},
+    {rec:[0,1,2,3,4,5],part:[6,8,12],t:'<b>기초 다지기:</b> 0~5장을 순서대로 따라 하세요. CLAUDE.md, Plan Mode, 스킬만 익혀도 체감이 큽니다. 6장(Hooks), 8장(Subagents)은 개념만, 12장 퀴즈로 점검하세요.'},
+    {rec:[0,1,2,3,4,5,6,7,8,9,10,12],part:[11,13],t:'<b>이 강좌의 핵심 대상이에요.</b> 0~10장을 순서대로 읽고 12장 퀴즈로 점검하세요. 11장은 "다음 단계" 지도로, 13장은 지금 버전에서 달라진 점 확인용으로 보세요.'},
+    {rec:[6,7,8,9,10,11,13],part:[1,3,4],t:'<b>최신 내용 위주로:</b> 6~11장을 중심으로 읽고, 1·3·4장은 보라색 "최신 업데이트" 박스만 훑어보세요. 13장 변경표에서 내 설정에 영향이 있는 줄을 확인하세요.'},
+    {rec:[11,13],part:[6,9],t:'<b>필요한 것만:</b> 11장(자율 운영 세팅: 안전장치, 확인 지점, CI, Projects)과 13장(최신 변경)이면 충분해요. 6장 훅의 exit 2, 9장 Agent Teams와 Projects 비교만 확인하세요.'}
+  ];
+  const btns=$$('#lvBtns .btn'),cards=$$('#bodyToc a');if(!btns.length)return;
+  btns.forEach(b=>b.onclick=()=>{const p=P[+b.dataset.l];btns.forEach(x=>x.classList.toggle('primary',x===b));
+    cards.forEach((a,i)=>{a.classList.remove('rec','part','dim');a.classList.add(p.rec.includes(i)?'rec':p.part.includes(i)?'part':'dim');});
+    const o=$('#lvOut');o.innerHTML=p.t+' <span class="lvkey"><i class="k-rec"></i>먼저 읽기 <i class="k-part"></i>가볍게 <i class="k-dim"></i>나중에</span>';o.classList.add('flash');setTimeout(()=>o.classList.remove('flash'),400);});
+})();
 /* start */
 const m=location.hash.match(/^#ch(\d+)/);show(m?+m[1]:0);
 })();
