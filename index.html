@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude Code 완전 정복: 에이전트 팀 만들기 입문 강좌</title>
 <meta name="description" content="Claude Code를 내 프로젝트에 맞게 설정하고 AI 에이전트에게 일을 나눠 맡기는 법을 배우는 한국어 인터랙티브 강좌. Lydia Hallie 워크숍(2026.04.21)과 추가 발표(2026.11.11) 기반, v2.1.337 기준 보강.">
-<link rel="stylesheet" href="css/style.css?v=1.2.0">
+<link rel="stylesheet" href="css/style.css?v=1.3.0">
 </head>
 
 <body>
@@ -20,7 +20,7 @@
 <main>
 
 <!-- ========== CH 0 ========== -->
-<section class="ch" data-title="시작하기" data-sub="강좌 소개 · 에이전틱 루프">
+<section class="ch" data-level="입문" data-title="시작하기" data-sub="강좌 소개 · 에이전틱 루프">
   <div class="hero">
     <div class="orb" style="width:220px;height:220px;right:-40px;top:-60px;background:#d97757"></div>
     <div class="orb" style="width:120px;height:120px;right:160px;bottom:-50px;background:#6a9bcc;animation-delay:-3s"></div>
@@ -47,8 +47,39 @@
     <p class="srcnote">본문의 ▶ 시각 버튼은 한국어 더빙판의 해당 지점으로 연결됩니다. 더빙판은 원본과 길이와 구간이 같아 시각이 그대로 맞아요. YouTube 영상 설명에는 원 강의 출처가 적혀 있지 않지만, 강사 본인, 진행자 호칭("Mark"), 첫 인사("이 강좌를 만든 이유는…"), 다루는 순서가 Master.dev 강좌와 일치해 이 워크숍의 편집본으로 판단했습니다.</p>
   </div>
 
+  <div class="card prereq">
+    <h3>시작 전 준비물</h3>
+    <div class="grid2">
+      <div><b class="pq-h">꼭 필요해요</b><ul>
+        <li><b>Claude 유료 계정:</b> Pro, Max, Ultra, Team, Enterprise 요금제나 Console(API) 계정. 무료 요금제로는 Claude Code를 쓸 수 없어요.</li>
+        <li><b>Claude Code 설치:</b> macOS 13 이상, Windows 10(1809) 이상, Ubuntu 20.04 이상 등 · 메모리 4GB 이상 · 인터넷 연결</li>
+        <li><b>터미널 기본기:</b> 폴더 이동(<code class="i">cd</code>), 명령 실행 정도</li>
+        <li><b>연습용 프로젝트 폴더</b> 하나 (망가져도 괜찮은 것)</li>
+      </ul></div>
+      <div><b class="pq-h">있으면 좋아요</b><ul>
+        <li><b>git 기초</b>(커밋, 브랜치): 설치는 선택이지만, 되돌리기와 11장 CI 내용을 이해하는 데 필요해요</li>
+        <li><b>Node.js 또는 Python 환경:</b> 원 워크숍의 사전 준비 항목이에요</li>
+        <li><b>GitHub 계정:</b> 7장 플러그인 공유, 11장 클라우드 세션과 PR 자동 수정</li>
+        <li><b>Windows 사용자:</b> 11장의 샌드박스는 WSL2 안에서만 동작해요</li>
+      </ul></div>
+    </div>
+    <p class="srcnote">근거: Claude Code 공식 설치 문서(시스템 요구사항, 인증), 원 워크숍 행사 페이지의 사전 조건. 2026-12-08 확인.</p>
+  </div>
+
   <h2 id="tocTitle">목차: 원하는 장으로 바로 가기</h2>
+  <div class="stage lvpick">
+    <div class="stitle">인터랙티브: 내 수준에 맞는 읽는 순서</div>
+    <div class="btnrow" id="lvBtns">
+      <button class="btn" data-l="0">터미널을 써 본 적 없어요</button>
+      <button class="btn" data-l="1">설치하고 대화로만 써 봤어요</button>
+      <button class="btn" data-l="2">매일 쓰지만 기본 설정 그대로예요</button>
+      <button class="btn" data-l="3">CLAUDE.md, 스킬, 훅을 써 봤어요</button>
+      <button class="btn" data-l="4">여러 세션, CI까지 운영해요</button>
+    </div>
+    <div class="explain" id="lvOut">내 수준을 고르면 아래 목차에서 <b>먼저 읽을 장</b>이 강조되고, <b>가볍게 볼 장</b>과 <b>나중에 볼 장</b>이 구분됩니다. 카드 오른쪽 위의 표시는 장별 난이도예요.</div>
+  </div>
   <nav class="btoc" id="bodyToc" aria-label="강좌 목차"></nav>
+  <div class="lv-legend"><span class="lv lv-1">입문</span><span class="lv lv-2">입문~중급</span><span class="lv lv-3">중급</span><span class="lv lv-4">중급~고급</span><span class="lv lv-5">고급</span><span class="lv lv-0">전체</span></div>
 
   <h2>이 강좌는 누가, 왜 만들었나요?</h2>
   <p>강사 <b>Lydia</b>는 Anthropic의 Claude Code 팀 엔지니어입니다. 이전에는 Vercel과 Bun(Claude Code가 사용하는 JavaScript 런타임)에서 일했고, Bun이 Anthropic에 인수되면서 Claude Code 팀에 합류했습니다. <a class="ts" data-t="22"></a></p>
@@ -127,7 +158,7 @@
 </section>
 
 <!-- ========== CH 1 ========== -->
-<section class="ch" data-title="CLAUDE.md" data-sub="프로젝트 설명서 만들기">
+<section class="ch" data-level="입문" data-title="CLAUDE.md" data-sub="프로젝트 설명서 만들기">
   <div class="eyebrow">Chapter 1</div>
   <h1>CLAUDE.md: Claude에게 주는 프로젝트 안내서</h1>
   <p class="lead">새로 들어온 동료에게 "우리 프로젝트는 이렇게 생겼어"라고 알려주는 문서. 프롬프트에 가장 먼저 붙는 정보입니다.</p>
@@ -219,7 +250,7 @@
 </section>
 
 <!-- ========== CH 2 ========== -->
-<section class="ch" data-title="컨텍스트 윈도우" data-sub="/context로 보는 토큰 사용량">
+<section class="ch" data-level="입문" data-title="컨텍스트 윈도우" data-sub="/context로 보는 토큰 사용량">
   <div class="eyebrow">Chapter 2</div>
   <h1>컨텍스트 윈도우: 모델의 작업 책상</h1>
   <p class="lead">모델이 한 번에 볼 수 있는 정보의 총량. 여기에 무엇이 올라가 있는지 아는 것이 Claude Code를 잘 쓰는 첫걸음입니다.</p>
@@ -268,7 +299,7 @@
 </section>
 
 <!-- ========== CH 3 ========== -->
-<section class="ch" data-title="Plan Mode와 검증" data-sub="코딩 전에 계획, 정답지 주기">
+<section class="ch" data-level="입문" data-title="Plan Mode와 검증" data-sub="코딩 전에 계획, 정답지 주기">
   <div class="eyebrow">Chapter 3</div>
   <h1>Plan Mode와 "검증을 루프 안에"</h1>
   <p class="lead">Claude를 동료처럼 대하세요. 구현 전에 의견을 묻고, 결과를 확인할 수 있는 기준(이미지, 테스트)을 쥐여 주세요.</p>
@@ -317,7 +348,7 @@
 </section>
 
 <!-- ========== CH 4 ========== -->
-<section class="ch" data-title="Skills" data-sub="반복 작업을 패키지로">
+<section class="ch" data-level="입문~중급" data-title="Skills" data-sub="반복 작업을 패키지로">
   <div class="eyebrow">Chapter 4</div>
   <h1>Skills: 반복되는 절차를 꺼내 쓰는 레시피 카드</h1>
   <p class="lead">CLAUDE.md는 "항상 알아야 할 배경지식", 스킬은 "필요할 때 꺼내 쓰는 작업 절차"입니다.</p>
@@ -454,7 +485,7 @@ src/ 를 스캔하고 실제 문제(버그, 보안 이슈,
 
 
 <!-- ========== CH 5 ========== -->
-<section class="ch" data-title="숨은 꿀팁 명령어" data-sub="/insights, /powerup, @멘션">
+<section class="ch" data-level="입문~중급" data-title="숨은 꿀팁 명령어" data-sub="/insights, /powerup, @멘션">
   <div class="eyebrow">Chapter 5 · 쉬어가기</div>
   <h1>강사가 "잠깐 딴 길로" 소개한 유용한 기능들</h1>
   <p class="lead">스킬 설명 도중 강사가 짚어준 작지만 효과 큰 팁 모음입니다.</p>
@@ -488,7 +519,7 @@ src/ 를 스캔하고 실제 문제(버그, 보안 이슈,
 </section>
 
 <!-- ========== CH 6 ========== -->
-<section class="ch" data-title="Hooks" data-sub="정해진 순간에 반드시 실행">
+<section class="ch" data-level="중급" data-title="Hooks" data-sub="정해진 순간에 반드시 실행">
   <div class="eyebrow">Chapter 6</div>
   <h1>Hooks: 에이전트 생명주기의 "특정 순간"에 끼어들기</h1>
   <p class="lead">지금까지는 "언제 무엇을 할지"를 대부분 모델이 결정했습니다. 훅은 <b>내가 정한 시점에 내가 정한 로직이 반드시</b> 실행되게 합니다.</p>
@@ -563,7 +594,7 @@ command=$(jq -r <span class="s">'.tool_input.command'</span> &lt;&lt;&lt;<span c
 </section>
 
 <!-- ========== CH 7 ========== -->
-<section class="ch" data-title="Plugins" data-sub="팀과 공유하는 패키지">
+<section class="ch" data-level="중급" data-title="Plugins" data-sub="팀과 공유하는 패키지">
   <div class="eyebrow">Chapter 7</div>
   <h1>Plugins: 스킬, 훅, MCP를 한 상자에 담아 배포하기</h1>
   <p class="lead">"회사 전체에 훅을 공유하는 모범 사례가 있나요?" 강사의 대답은 한 단어였습니다. <b>"플러그인."</b> <a class="ts" data-t="2155"></a></p>
@@ -609,7 +640,7 @@ command=$(jq -r <span class="s">'.tool_input.command'</span> &lt;&lt;&lt;<span c
 </section>
 
 <!-- ========== CH 8 ========== -->
-<section class="ch" data-title="Subagents" data-sub="깨끗한 컨텍스트로 위임">
+<section class="ch" data-level="중급" data-title="Subagents" data-sub="깨끗한 컨텍스트로 위임">
   <div class="eyebrow">Chapter 8</div>
   <h1>Subagents: 곁가지 일은 따로 맡기고 결과만 받기</h1>
   <p class="lead">지금까지 배운 모든 것은 <b>하나의 대화, 하나의 루프</b> 안에서 일어났습니다. 모든 도구 결과가 같은 messages 배열에 쌓였죠. 서브에이전트는 이 "컨텍스트 오염"을 막는 장치입니다. <a class="ts" data-t="2296"></a></p>
@@ -720,7 +751,7 @@ command=$(jq -r <span class="s">'.tool_input.command'</span> &lt;&lt;&lt;<span c
 </section>
 
 <!-- ========== CH 9 ========== -->
-<section class="ch" data-title="Agent Teams" data-sub="서로 대화하는 에이전트 팀">
+<section class="ch" data-level="중급~고급" data-title="Agent Teams" data-sub="서로 대화하는 에이전트 팀">
   <div class="eyebrow">Chapter 9</div>
   <h1>Agent Teams: 서로 대화하며 일하는 에이전트 팀</h1>
   <p class="lead">겉보기엔 서브에이전트와 비슷하지만 결정적 차이가 있습니다. <b>팀원끼리 직접 대화합니다.</b> <a class="ts" data-t="3296"></a></p>
@@ -816,7 +847,7 @@ command=$(jq -r <span class="s">'.tool_input.command'</span> &lt;&lt;&lt;<span c
 </section>
 
 <!-- ========== CH 10 ========== -->
-<section class="ch" data-title="SDK와 마음가짐" data-sub="Agent SDK, 인터뷰식 계획, 모델 선택">
+<section class="ch" data-level="중급~고급" data-title="SDK와 마음가짐" data-sub="Agent SDK, 인터뷰식 계획, 모델 선택">
   <div class="eyebrow">Chapter 10</div>
   <h1>Agent SDK, 인터뷰식 계획, 그리고 Claude를 대하는 마음가짐</h1>
 
@@ -857,7 +888,7 @@ command=$(jq -r <span class="s">'.tool_input.command'</span> &lt;&lt;&lt;<span c
   </section>
 
 <!-- ========== CH 11 (NEW: 2026.11 talk) ========== -->
-<section class="ch" data-title="자리를 비워도 되는 세팅" data-sub="2026.11 모범 사례 재고찰 (추가 자료)">
+<section class="ch" data-level="고급" data-title="자리를 비워도 되는 세팅" data-sub="2026.11 모범 사례 재고찰 (추가 자료)">
   <div class="eyebrow" style="color:#7b5cc4">Chapter 11 · 추가 자료</div>
   <h1>자리를 비워도 되는 세팅: 모범 사례 다시 보기</h1>
   <p class="lead">같은 강사 Lydia Hallie가 워크숍 7개월 뒤에 발표한 내용입니다. 모델이 좋아지면서 "사람이 일일이 지켜보던 일"을 어디로 넘길 수 있는지, 그래도 꼭 남겨야 하는 안전장치는 무엇인지 정리합니다. <a class="ts alt" data-v="vlfCjWuv4es" data-t="0"></a></p>
@@ -1067,7 +1098,7 @@ npm test || { echo "테스트 실패: 원인을 고친 뒤 다시 완료하세�
 
 
 <!-- ========== CH 12 ========== -->
-<section class="ch" data-title="총정리와 퀴즈" data-sub="치트시트 · 최종 점검">
+<section class="ch" data-level="전체" data-title="총정리와 퀴즈" data-sub="치트시트 · 최종 점검">
   <div class="eyebrow">Chapter 12</div>
   <h1>총정리: 무엇을, 언제 쓸까?</h1>
   <p style="color:var(--sub)">아래 표는 2026년 12월 최신 버전(v2.1.337) 기준으로 정리했습니다.</p>
@@ -1118,7 +1149,7 @@ npm test || { echo "테스트 실패: 원인을 고친 뒤 다시 완료하세�
 </section>
 
 <!-- ========== CH 13 ========== -->
-<section class="ch" data-title="최신 변경 총정리" data-sub="2026.12 · v2.1.337 기준">
+<section class="ch" data-level="전체" data-title="최신 변경 총정리" data-sub="2026.12 · v2.1.337 기준">
   <div class="eyebrow" style="color:#7b5cc4">Chapter 13 · Update</div>
   <h1>영상 이후 달라진 점 총정리</h1>
   <p class="lead">영상(2026년 4월 21일 워크숍, v2.1.116)을 보고 지금(2026년 12월, v2.1.337) 따라 할 때 꼭 알아야 할 차이만 모았습니다. 출처는 Claude Code 공식 문서(code.claude.com/docs)와 공식 변경 기록입니다.</p>
@@ -1168,6 +1199,6 @@ npm test || { echo "테스트 실패: 원인을 고친 뒤 다시 완료하세�
 </main>
 
 
-<script src="js/app.js?v=1.2.0"></script>
+<script src="js/app.js?v=1.3.0"></script>
 </body>
 </html>
