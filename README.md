@@ -50,6 +50,8 @@
 
 **준비물:** Claude 유료 계정(Pro 이상 또는 Console), Claude Code 설치, 터미널 기본기. git 기초, GitHub 계정이 있으면 좋습니다.
 
+**버전 확인:** 이 강좌는 Claude Code v2.1.337 기준입니다. 내 버전은 `claude --version`, 최신 배포 버전은 [공식 변경 기록](https://code.claude.com/docs/en/changelog)이나 [GitHub Releases](https://github.com/anthropics/claude-code/releases)에서 확인하세요. 사이트 0장에서는 npm의 latest, stable, next 버전을 실시간으로 보여 줍니다.
+
 ## 목차와 장별 요약
 
 ### 0. 시작하기: 강좌 소개와 에이전틱 루프 ([바로가기](https://hey-bernard.github.io/claude-code-course/#ch0))
