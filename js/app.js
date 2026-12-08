@@ -1,10 +1,10 @@
 (function(){
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const VID='-hc8B8WA8MA';
+const VID='f2hQD7dil2s'; /* 한국어 더빙판. 영어 원본: -hc8B8WA8MA (구간 동일) */
 const fmt=t=>{const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
 /* timestamps */
-$$('a.ts').forEach(a=>{const t=+a.dataset.t;a.href=`https://youtu.be/${VID}?t=${t}`;a.target='_blank';a.title='원본 영상의 이 지점 보기';if(!a.textContent.trim())a.textContent=fmt(t);});
+$$('a.ts').forEach(a=>{const t=+a.dataset.t;a.href=`https://youtu.be/${VID}?t=${t}`;a.target='_blank';a.title='한국어 더빙 영상의 이 지점 보기';if(!a.textContent.trim())a.textContent=fmt(t);});
 /* code copy */
 $$('.code').forEach(c=>{if(!c.querySelector('.fname'))c.classList.add('nofile');const b=document.createElement('button');b.className='copy';b.textContent='복사';b.onclick=()=>{navigator.clipboard.writeText(c.querySelector('pre').innerText).then(()=>{b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1200)})};c.appendChild(b);});
 /* lightbox */
@@ -18,6 +18,9 @@ const chs=$$('section.ch'), toc=$('#toc');
 const store={get(){try{return JSON.parse(localStorage.getItem('ccCourseVisited')||'[]')}catch(e){return []}},set(v){try{localStorage.setItem('ccCourseVisited',JSON.stringify(v))}catch(e){}}};
 const visited=new Set(store.get());
 chs.forEach((c,i)=>{const li=document.createElement('li');li.innerHTML=`<a href="#ch${i}"><span class="n">${i}</span><span>${c.dataset.title}<small>${c.dataset.sub}</small></span></a>`;toc.appendChild(li);});
+const btoc=$('#bodyToc');
+if(btoc){chs.forEach((c,i)=>{const a=document.createElement('a');a.href='#ch'+i;if(i===chs.length-1)a.className='new';a.innerHTML=`<span class="n">${i}</span><span>${c.dataset.title}<small>${c.dataset.sub}</small></span>`;btoc.appendChild(a);});
+  btoc.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();show(+a.getAttribute('href').slice(3));});}
 const inits={};
 let cur=-1;
 function show(i){
@@ -38,6 +41,7 @@ $('#prevBtn').onclick=()=>show(cur-1);
 $('#nextBtn').onclick=()=>show(cur===chs.length-1?0:cur+1);
 toc.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();show(+a.getAttribute('href').slice(3));});
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);});
+window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#ch(\d+)$/);if(m)show(+m[1]);});
 $('#menuBtn').onclick=()=>$('#nav').classList.toggle('open');
 $$('[data-goto]').forEach(b=>b.onclick=()=>show(+b.dataset.goto));
 const lastLi=$$('#toc a')[chs.length-1];if(lastLi){lastLi.querySelector('.n').style.borderColor='#7b5cc4';lastLi.querySelector('.n').style.color='#7b5cc4';}
