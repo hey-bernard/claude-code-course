@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude Code 완전 정복: 에이전트 팀 만들기 입문 강좌</title>
 <meta name="description" content="Claude Code를 내 프로젝트에 맞게 설정하고 AI 에이전트에게 일을 나눠 맡기는 법을 배우는 한국어 인터랙티브 강좌. Lydia Hallie 워크숍(2026.04.21)과 추가 발표(2026.11.11) 기반, v2.1.337 기준 보강.">
-<link rel="stylesheet" href="css/style.css?v=1.3.0">
+<link rel="stylesheet" href="css/style.css?v=1.3.1">
 </head>
 
 <body>
@@ -13,7 +13,7 @@
 <button id="menuBtn">목차</button>
 <aside id="nav">
   <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.2 6.6L21 9l-5.4 4.1L17.6 20 12 16l-5.6 4 2-6.9L3 9l6.8-.4z"/></svg></div><b>Claude Code 완전 정복<br><span style="font-weight:400;font-size:12.5px;color:#5e5d59">입문자를 위한 인터랙티브 강좌</span></b></div>
-  <div class="meta">영상: 한국어 더빙판 64분 · Lydia Hallie 워크숍<br>강의 날짜: 2026년 4월 21일<br>추가 자료: 2026년 11월 11일 발표 (11장)<br><a href="https://youtu.be/f2hQD7dil2s" target="_blank">더빙 영상 보기</a> · <a href="https://youtu.be/-hc8B8WA8MA" target="_blank">영어 원본</a><br><span style="color:#5b3fa8;font-weight:700">2026.12.07 최신화 · Claude Code v2.1.337 기준</span></div>
+  <div class="meta">영상: 한국어 더빙판 64분 · Lydia Hallie 워크숍<br>강의 날짜: 2026년 4월 21일<br>추가 자료: 2026년 11월 11일 발표 (11장)<br><a href="https://youtu.be/f2hQD7dil2s" target="_blank">더빙 영상 보기</a> · <a href="https://youtu.be/-hc8B8WA8MA" target="_blank">영어 원본</a><br><span style="color:#5b3fa8;font-weight:700">2026.12.07 최신화 · Claude Code v2.1.337 기준</span><br><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">최신 배포 버전 확인</a> · <a href="#verchk">내 버전 확인법</a></div>
   <ol id="toc"></ol>
 </aside>
 <div id="lightbox"><div><img alt=""><p></p></div></div>
@@ -64,6 +64,34 @@
       </ul></div>
     </div>
     <p class="srcnote">근거: Claude Code 공식 설치 문서(시스템 요구사항, 인증), 원 워크숍 행사 페이지의 사전 조건. 2026-12-08 확인.</p>
+  </div>
+
+  <div class="card verchk" id="verchk">
+    <h3>Claude Code 배포 버전 확인하기</h3>
+    <p>이 강좌는 <b>v2.1.337</b>을 기준으로 썼어요. Claude Code는 새 버전이 자주 나오기 때문에, 내 버전과 최신 버전을 비교해 보면 강좌 내용과 화면이 다른 이유를 바로 알 수 있어요.</p>
+    <div class="vlive" id="vLive">
+      <div><span class="vk">latest</span><b data-tag="latest">2.1.337</b><small>기본 채널, 새 버전을 바로 받음</small></div>
+      <div><span class="vk">stable</span><b data-tag="stable">2.1.332</b><small>보통 1주 정도 늦게, 큰 문제가 있는 버전은 건너뜀</small></div>
+      <div><span class="vk">next</span><b data-tag="next">2.1.339</b><small>사전 배포판 (npm의 next 태그)</small></div>
+    </div>
+    <p class="vstat" id="vStat">2026-12-08 확인 값입니다. 인터넷에 연결돼 있으면 페이지를 열 때 npm에서 최신 값을 다시 불러와요.</p>
+    <div class="grid2">
+      <div><b class="pq-h">1. 내 버전 보기</b><ul>
+        <li>터미널에서 <code class="i">claude --version</code>을 실행하면 <code class="i">2.1.337 (Claude Code)</code>처럼 나와요.</li>
+        <li>Claude Code 안에서는 <code class="i">/release-notes</code>로 버전별 변경 기록을 골라 볼 수 있어요.</li>
+        <li>업데이트는 <code class="i">claude update</code>. Homebrew는 <code class="i">brew upgrade claude-code</code>, WinGet은 <code class="i">winget upgrade Anthropic.ClaudeCode</code>로 직접 해야 해요(자동 업데이트 안 됨).</li>
+        <li>받는 채널은 <code class="i">/config</code> → <b>Auto-update channel</b>에서 <code class="i">latest</code>(기본)와 <code class="i">stable</code> 중에 고릅니다.</li>
+      </ul></div>
+      <div><b class="pq-h">2. 최신 배포 버전 보기</b>
+        <div class="vlinks">
+          <a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener"><b>공식 변경 기록</b><small>code.claude.com · 버전별 새 기능과 수정 사항</small></a>
+          <a href="https://github.com/anthropics/claude-code/releases" target="_blank" rel="noopener"><b>GitHub Releases</b><small>배포 목록과 날짜</small></a>
+          <a href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md" target="_blank" rel="noopener"><b>CHANGELOG.md</b><small>GitHub 원본 변경 기록 (공식 페이지의 원본)</small></a>
+          <a href="https://www.npmjs.com/package/@anthropic-ai/claude-code" target="_blank" rel="noopener"><b>npm 패키지 페이지</b><small>latest, stable, next 태그별 버전</small></a>
+        </div>
+      </div>
+    </div>
+    <p class="srcnote">근거: Claude Code 공식 설치 문서(설치 확인, 릴리스 채널, 업데이트), 명령어 문서(<code class="i">/release-notes</code>), npm 레지스트리. 2026-12-08 확인. 내 버전이 강좌 기준보다 높다면 <a href="#ch13">13장 최신 변경 총정리</a>와 공식 변경 기록에서 달라진 점을 확인하세요.</p>
   </div>
 
   <h2 id="tocTitle">목차: 원하는 장으로 바로 가기</h2>
@@ -1199,6 +1227,6 @@ npm test || { echo "테스트 실패: 원인을 고친 뒤 다시 완료하세�
 </main>
 
 
-<script src="js/app.js?v=1.3.0"></script>
+<script src="js/app.js?v=1.3.1"></script>
 </body>
 </html>
