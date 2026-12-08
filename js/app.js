@@ -43,7 +43,9 @@ $('#prevBtn').onclick=()=>show(cur-1);
 $('#nextBtn').onclick=()=>show(cur===chs.length-1?0:cur+1);
 toc.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();show(+a.getAttribute('href').slice(3));});
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);});
-window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#ch(\d+)$/);if(m)show(+m[1]);});
+function goAnchor(id){const el=document.getElementById(id);if(!el)return false;const sec=el.closest('section.ch');if(!sec)return false;const i=chs.indexOf(sec);if(i<0)return false;if(i!==cur)show(i);requestAnimationFrame(()=>el.scrollIntoView({behavior:'smooth',block:'start'}));return true;}
+window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#ch(\d+)$/);if(m)show(+m[1]);else if(location.hash.length>1)goAnchor(decodeURIComponent(location.hash.slice(1)));});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.closest('#toc')||a.closest('#bodyToc'))return;const h=a.getAttribute('href');if(/^#ch\d+$/.test(h)||h.length<2)return;if(goAnchor(h.slice(1))){e.preventDefault();$('#nav').classList.remove('open');}});
 $('#menuBtn').onclick=()=>$('#nav').classList.toggle('open');
 $$('[data-goto]').forEach(b=>b.onclick=()=>show(+b.dataset.goto));
 const lastLi=$$('#toc a')[chs.length-1];if(lastLi){lastLi.querySelector('.n').style.borderColor='#7b5cc4';lastLi.querySelector('.n').style.color='#7b5cc4';}
@@ -319,6 +321,20 @@ chs.forEach(c=>{const e=c.querySelector('.eyebrow');if(e&&c.dataset.level){const
     cards.forEach((a,i)=>{a.classList.remove('rec','part','dim');a.classList.add(p.rec.includes(i)?'rec':p.part.includes(i)?'part':'dim');});
     const o=$('#lvOut');o.innerHTML=p.t+' <span class="lvkey"><i class="k-rec"></i>먼저 읽기 <i class="k-part"></i>가볍게 <i class="k-dim"></i>나중에</span>';o.classList.add('flash');setTimeout(()=>o.classList.remove('flash'),400);});
 })();
+
+/* ===== 0장: npm에서 최신 배포 버전 불러오기 (실패하면 2026-12-08 확인 값 유지) ===== */
+(function(){
+  const BASE='2.1.337';const box=$('#vLive'),st=$('#vStat');if(!box||!window.fetch)return;
+  const cmp=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0);}return 0;};
+  const tags=['latest','stable','next'];
+  Promise.all(tags.map(t=>fetch('https://registry.npmjs.org/@anthropic-ai/claude-code/'+t,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>j.version)))
+  .then(v=>{tags.forEach((t,i)=>{const e=box.querySelector('[data-tag="'+t+'"]');if(e&&v[i])e.textContent=v[i];});
+    const d=new Date(),ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const c=cmp(v[0],BASE);
+    st.innerHTML='npm에서 방금 불러온 값이에요('+ds+'). '+(c>0?'최신 배포(<b>'+v[0]+'</b>)가 이 강좌 기준(v'+BASE+')보다 새로워요. 달라진 점은 공식 변경 기록에서 v'+BASE+' 이후 항목을 확인하세요.':c===0?'최신 배포가 이 강좌 기준(v'+BASE+')과 <b>같아요</b>.':'이 강좌 기준은 v'+BASE+'이에요.');
+    st.classList.add('live');})
+  .catch(()=>{});
+})();
 /* start */
-const m=location.hash.match(/^#ch(\d+)/);show(m?+m[1]:0);
+const m=location.hash.match(/^#ch(\d+)/);show(m?+m[1]:0);if(!m&&location.hash.length>1)goAnchor(decodeURIComponent(location.hash.slice(1)));
 })();
