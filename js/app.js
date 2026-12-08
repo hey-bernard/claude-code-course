@@ -4,7 +4,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const VID='f2hQD7dil2s'; /* 한국어 더빙판. 영어 원본: -hc8B8WA8MA (구간 동일) */
 const fmt=t=>{const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
 /* timestamps */
-$$('a.ts').forEach(a=>{const t=+a.dataset.t;a.href=`https://youtu.be/${VID}?t=${t}`;a.target='_blank';a.title='한국어 더빙 영상의 이 지점 보기';if(!a.textContent.trim())a.textContent=fmt(t);});
+$$('a.ts').forEach(a=>{const t=+a.dataset.t,v=a.dataset.v||VID;a.href=`https://youtu.be/${v}?t=${t}`;a.target='_blank';a.title=a.dataset.v?'추가 발표 영상(영어)의 이 지점 보기':'한국어 더빙 영상의 이 지점 보기';if(!a.textContent.trim())a.textContent=fmt(t);});
 /* code copy */
 $$('.code').forEach(c=>{if(!c.querySelector('.fname'))c.classList.add('nofile');const b=document.createElement('button');b.className='copy';b.textContent='복사';b.onclick=()=>{navigator.clipboard.writeText(c.querySelector('pre').innerText).then(()=>{b.textContent='복사됨';setTimeout(()=>b.textContent='복사',1200)})};c.appendChild(b);});
 /* lightbox */
@@ -188,8 +188,118 @@ inits[9]=()=>{
 };
 
 /* ===== CH11: picker ===== */
-const picks=['<b>CLAUDE.md</b> (1장). 반복 설명은 안내서에. 단, 길어질수록 매번 컨텍스트를 차지하니 200줄 이하로. 특정 폴더에만 해당하면 <code class="i">.claude/rules/</code>의 경로별 규칙.','<b>Skills</b> (4장). skill-creator로 만들고 description을 정확하게. 사람이 결정해야 하면 disable-model-invocation.','<b>Hooks</b> (6장). PreToolUse로 차단, PostToolUse로 린트와 타입 체크. 모델의 판단과 무관하게 항상 실행.','<b>Subagents</b> (8장) 또는 스킬의 <code class="i">context: fork</code>. 결과만 메인으로 돌아옵니다. 가벼운 모델 지정 잊지 말기. 지금까지의 대화 맥락이 필요한 곁가지 일이면 <code class="i">/subtask</code>(fork, 캐시 공유로 더 저렴). 짧은 질문은 <code class="i">/btw</code>.','<b>Plugins</b> (7장). 스킬, 훅, 에이전트, MCP를 plugin.json과 함께 묶어 배포.','<b>Agent Teams</b> (9장). 먼저 <code class="i">CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1</code>로 켜고 "N명의 에이전트 팀으로 해줘". 토큰이 많이 드니 정말 필요할 때만, 공유 작업 목록을 꼭 검토하고 TaskCompleted 훅으로 품질 게이트 설정.','<b>Plan Mode + 검증 루프</b> (3장). <code class="i">/plan</code>으로 계획을 먼저 합의하고 이미지나 테스트 같은 정답지를 주세요. AskUserQuestion 인터뷰(10장)도 추천. 지시가 오래됐다면 <code class="i">/doctor prompt-audit</code>.'];
+const picks=['<b>CLAUDE.md</b> (1장). 반복 설명은 안내서에. 단, 길어질수록 매번 컨텍스트를 차지하니 200줄 이하로. 특정 폴더에만 해당하면 <code class="i">.claude/rules/</code>의 경로별 규칙.','<b>Skills</b> (4장). skill-creator로 만들고 description을 정확하게. 사람이 결정해야 하면 disable-model-invocation.','<b>Hooks</b> (6장). PreToolUse로 차단, PostToolUse로 린트와 타입 체크. 모델의 판단과 무관하게 항상 실행.','<b>Subagents</b> (8장) 또는 스킬의 <code class="i">context: fork</code>. 결과만 메인으로 돌아옵니다. 가벼운 모델 지정 잊지 말기. 지금까지의 대화 맥락이 필요한 곁가지 일이면 <code class="i">/subtask</code>(fork, 캐시 공유로 더 저렴). 짧은 질문은 <code class="i">/btw</code>.','<b>Plugins</b> (7장). 스킬, 훅, 에이전트, MCP를 plugin.json과 함께 묶어 배포.','<b>Agent Teams</b> (9장). 먼저 <code class="i">CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1</code>로 켜고 "N명의 에이전트 팀으로 해줘". 토큰이 많이 드니 정말 필요할 때만, 공유 작업 목록을 꼭 검토하고 TaskCompleted 훅으로 품질 게이트 설정.','<b>Plan Mode + 검증 루프</b> (3장). <code class="i">/plan</code>으로 계획을 먼저 합의하고 이미지나 테스트 같은 정답지를 주세요. AskUserQuestion 인터뷰(10장)도 추천. 지시가 오래됐다면 <code class="i">/doctor prompt-audit</code>.','<b>자율 운영 세팅</b> (11장). 최신 모델과 auto 모드로 시작하고, 확인 지점(테스트, exit 2로 끝나는 훅, CI)을 먼저 만든 뒤 클라우드 세션에서 돌려 보세요. 여러 세션은 Projects(공개 베타)로.','<b>deny 규칙</b> (11장). 기준은 "한 번 잘못하면 되돌릴 수 있나?". 되돌릴 수 없으면 규칙으로 막고, 실행 중 닿는 곳까지 막으려면 샌드박스나 클라우드 세션을 쓰세요.'];
 $$('#pickBtns .btn').forEach(b=>b.onclick=()=>{$$('#pickBtns .btn').forEach(x=>x.classList.remove('primary'));b.classList.add('primary');const o=$('#pickOut');o.innerHTML='추천: '+picks[+b.dataset.p];o.classList.add('flash');setTimeout(()=>o.classList.remove('flash'),400);});
+
+/* ===== CH0: 주석 링크 ===== */
+$$('a.fnref').forEach(a=>a.onclick=e=>{e.preventDefault();const t=$('#'+a.dataset.fn);if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),1200);}});
+
+/* ===== CH0: 정신 모델 모션 그래픽 ===== */
+(function(){
+  const probs=[
+    {seq:['c','m'],r:'모델은 <b>컨텍스트에 있는 것만</b> 보고 행동을 고른다 → 그 규칙이 컨텍스트에 없다 → <b>CLAUDE.md</b>에 넣자 (1장)'},
+    {seq:['t','c'],r:'도구 결과가 계속 쌓여 <b>컨텍스트가 붐빈다</b> → <code class="i">/context</code>로 확인하고, 곁가지 일은 <b>서브에이전트</b>에게 (2장, 8장)'},
+    {seq:['m','t'],r:'파일을 찾느라 <b>도구 호출이 많다</b> → <b>@파일</b>로 바로 첨부하거나 CLAUDE.md에 폴더 구조를 적자 (1장, 5장)'}
+  ];
+  let run=0;
+  $$('#mmBtns .btn').forEach(b=>b.onclick=async()=>{
+    const my=++run;$$('#mmBtns .btn').forEach(x=>x.classList.toggle('primary',x===b));
+    const p=probs[+b.dataset.m],chips=$$('#mmChips span'),nodes=$$('.mm-node');
+    nodes.forEach(n=>n.classList.remove('on','hit'));chips.forEach(c=>c.classList.remove('on'));
+    $('#mmL').textContent='어떤 명령을 써야 하지...?';$('#mmR').textContent='지도에서 원인을 따라가는 중...';
+    for(let i=0;i<5;i++){if(my!==run)return;chips.forEach(c=>c.classList.remove('on'));chips[Math.floor(Math.random()*chips.length)].classList.add('on');await sleep(380);}
+    chips.forEach(c=>c.classList.remove('on'));
+    $('#mmL').innerHTML='명령어는 아는데, <b>이 상황에 무엇을 써야 할지</b> 몰라 이것저것 눌러 봅니다.';
+    for(const k of ['p','c','m','t']){if(my!==run)return;nodes.forEach(n=>n.classList.toggle('on',n.dataset.k===k));await sleep(330);}
+    nodes.forEach(n=>{n.classList.remove('on');n.classList.toggle('hit',p.seq.includes(n.dataset.k));});
+    $('#mmR').innerHTML=p.r;
+  });
+})();
+
+/* ===== CH11: 5가지 일이 옮겨 가는 모션 그래픽 ===== */
+(function(){
+  const rows=[
+    ['방향 잡기',[[1,'Opus 5.5']],'모델이 의도와 코드베이스를 더 잘 이해해서, 중간에 바로잡을 일이 크게 줄었어요.'],
+    ['명령마다 승인',[[2,'auto 모드']],'auto 모드의 분류기가 안전한 명령은 허용하고, 확신이 없으면 막아요.'],
+    ['거절하기',[[2,'deny 규칙'],[3,'샌드박스·클라우드']],'되돌릴 수 없는 일은 deny 규칙(하네스)으로, 실행 중 닿는 곳은 샌드박스나 클라우드(환경)로 막아요.'],
+    ['완료 확인',[[2,'테스트·훅·CI']],'통과/실패가 나오는 확인 지점이 대신 확인하고, 실패하면 Claude가 고치러 돌아가요.'],
+    ['세션 시작',[[1,'Claude 오케스트레이터']],'메인 세션이 일을 나누고 스레드를 직접 시작해요. 나는 메인 하나와만 대화합니다.']
+  ];
+  const box=$('#mvRows');if(!box)return;
+  box.innerHTML=rows.map(([job,dest])=>`<div class="mv-row"><span class="mv-job">${job}</span><div class="mv-track">${dest.map(()=>`<span class="mv-chip">나</span>`).join('')}</div></div>`).join('');
+  const rowEls=$$('.mv-row',box);
+  function before(){rowEls.forEach((r)=>{r.classList.remove('done');$$('.mv-chip',r).forEach((c,i)=>{c.style.left=(1+i*1.5)+'%';c.textContent='나';c.className='mv-chip';});});}
+  let run=0;
+  async function after(){
+    const my=++run;before();await sleep(500);
+    for(let i=0;i<rows.length;i++){
+      if(my!==run)return;const [job,dest,txt]=rows[i];
+      $$('.mv-chip',rowEls[i]).forEach((c,j)=>{const [lane,label]=dest[j];c.style.left=(lane*25+1)+'%';c.textContent=label;c.className='mv-chip l'+lane;});
+      rowEls[i].classList.add('done');
+      const o=$('#mvOut');o.innerHTML=`<b>${job}</b>: ${txt}`;o.classList.add('flash');setTimeout(()=>o.classList.remove('flash'),400);
+      await sleep(1900);
+    }
+    if(my===run)$('#mvOut').innerHTML='<b>정리</b>: 예전 모범 사례는 사라지지 않았습니다. 모델, 하네스, 환경으로 <b>옮겨 갔을</b> 뿐이에요. 사람은 첫 세션을 시작하고 나온 결과를 검토합니다.';
+  }
+  before();
+  $('#mvBefore').onclick=()=>{run++;before();$('#mvBefore').classList.add('primary');$('#mvAfter').classList.remove('primary');$('#mvOut').innerHTML='2026년 초: 5가지 일을 모두 <b>내가</b> 직접 했습니다. 세션 하나에도 계속 붙어 있어야 했죠.';};
+  $('#mvAfter').onclick=()=>{$('#mvAfter').classList.add('primary');$('#mvBefore').classList.remove('primary');after();};
+  inits[11]=()=>{setTimeout(()=>$('#mvAfter').click(),700);};
+})();
+
+/* ===== CH11: 안전장치 통과 모션 그래픽 ===== */
+(function(){
+  const S=[
+    {cmd:'Bash(npm test)',steps:[['pass','deny 규칙: 걸리는 규칙이 없어 통과'],['pass','분류기: 테스트 실행은 안전한 명령이라 허용'],['pass','vitest가 내 테스트를 실행'],['pass','샌드박스: 프로젝트 안 파일만 읽고 써서 문제없음']],end:'완료. 사람은 한 번도 승인 버튼을 누르지 않았어요.'},
+    {cmd:'Read(./.env)  또는  Bash(cat .env)',steps:[['block','deny 규칙 Read(./.env)에 걸려 즉시 차단']],end:'분류기는 이 호출을 <b>보지도 못합니다</b>. "반드시" 막아야 하는 일은 모델이 아니라 규칙으로.'},
+    {cmd:'Bash(git push deploy-repo main)',steps:[['pass','deny 규칙: 걸리는 규칙 없음'],['block','분류기: 지금 저장소만 신뢰하므로 배포 저장소로의 push는 차단']],end:'사람이 다시 루프로 불려 옵니다. 해결: settings의 <code class="i">autoMode.environment</code>에 신뢰하는 저장소를 영어 문장으로 적기.'},
+    {cmd:'Bash(npm test)  →  node_modules/some-package가 ~/.ssh 읽기 시도',steps:[['pass','deny 규칙: 겉보기엔 npm test라 통과'],['pass','분류기: 평범한 테스트로 보고 허용'],['warn','실행 중: 내가 쓰지 않은 의존성 코드가 ~/.ssh를 열고 낯선 서버로 보내려 함'],['block','샌드박스: 운영체제가 파일 열기와 승인 안 된 호스트 접속을 거부']],end:'권한 규칙과 분류기는 실행 <b>전</b>의 겉모습만 봅니다. 실행 <b>중</b>에 실제로 닿는 곳은 샌드박스의 몫이에요. 클라우드 세션이라면 ~/.ssh가 애초에 없습니다.'}
+  ];
+  const gates=$$('.gt-gate'),dot=$('#gtDot');if(!dot)return;
+  let run=0;
+  $$('#gtBtns .btn').forEach(b=>b.onclick=async()=>{
+    const my=++run;$$('#gtBtns .btn').forEach(x=>x.classList.toggle('primary',x===b));
+    const s=S[+b.dataset.s];$('#gtCmd').innerHTML='<code class="i">'+s.cmd+'</code>';
+    gates.forEach(g=>g.className='gt-gate');dot.className='gt-dot';dot.style.left='0%';const o=$('#gtOut');o.textContent='검사 시작...';
+    await sleep(500);
+    for(let i=0;i<s.steps.length;i++){
+      if(my!==run)return;const [st,msg]=s.steps[i];
+      dot.style.left=(i*25+12.5)+'%';await sleep(750);if(my!==run)return;
+      gates[i].classList.add(st);o.innerHTML=(st==='block'?'<b style="color:var(--red)">차단</b> ':st==='warn'?'<b style="color:var(--amber)">주의</b> ':'<b style="color:var(--green)">통과</b> ')+msg;
+      if(st==='block'){dot.classList.add('stop');break;}
+      await sleep(1100);
+    }
+    if(my!==run)return;await sleep(900);
+    if(!dot.classList.contains('stop')){dot.style.left='100%';dot.classList.add('ok');}
+    o.innerHTML=s.end;o.classList.add('flash');setTimeout(()=>o.classList.remove('flash'),400);
+  });
+})();
+
+/* ===== CH11: 종료 코드 모션 그래픽 ===== */
+(function(){
+  const ns=$$('#exLine .ex-n'),log=$('#exLog');if(!log)return;
+  let run=0;
+  const add=(t,c)=>{const d=document.createElement('div');d.innerHTML=t;if(c)d.className=c;d.style.animation='pop .3s';log.appendChild(d);while(log.children.length>6)log.removeChild(log.firstChild);};
+  $$('#exBtns .btn').forEach(b=>b.onclick=async()=>{
+    const my=++run,x=+b.dataset.x;$$('#exBtns .btn').forEach(y=>y.classList.toggle('primary',y===b));
+    ns.forEach(n=>n.className='ex-n');log.innerHTML='';
+    const step=async(ms)=>{await sleep(ms);return my===run;};
+    for(let i=0;i<2;i++){ns[i].classList.add('run');add(`작업 ${i+1} 완료 요청 → TaskCompleted 훅이 관련 테스트 실행`);if(!await step(900))return;ns[i].classList.replace('run','ok');add('테스트 통과 · exit 0 → 완료','g');if(!await step(700))return;}
+    ns[2].classList.add('run');add('작업 3 완료 요청 → TaskCompleted 훅이 auth 테스트 실행');if(!await step(1000))return;
+    ns[2].classList.replace('run','fail');add('auth 테스트 실패: 모든 사용자가 로그아웃됨','r');if(!await step(900))return;
+    if(x===1){
+      add('스크립트가 <b>exit 1</b>로 종료 → "막지 않는 오류"로 처리','r');if(!await step(900))return;
+      ns[2].classList.replace('fail','bad');add('작업 3이 <b>그냥 완료 처리</b>됨 (버그 포함)','r');if(!await step(900))return;
+      ns[3].classList.add('bad');add('세션 종료: 겉으로는 완료, 실제로는 버그가 남았습니다.','r');
+    }else{
+      add('스크립트가 <b>exit 2</b>로 종료 → Claude에게 실패 메시지 전달','a');if(!await step(900))return;
+      ns[2].classList.add('back');add('Claude가 작업 3으로 돌아가 원인 수정 중...','a');if(!await step(1400))return;
+      ns[2].className='ex-n run';add('다시 완료 요청 → 훅이 auth 테스트 재실행');if(!await step(1000))return;
+      ns[2].className='ex-n ok';add('테스트 통과 · exit 0 → 완료','g');if(!await step(800))return;
+      ns[3].classList.add('ok');add('세션 종료: 확인 지점을 모두 통과한 결과만 남았습니다.','g');
+    }
+  });
+})();
 
 /* start */
 const m=location.hash.match(/^#ch(\d+)/);show(m?+m[1]:0);
