@@ -196,7 +196,7 @@ const picks=['<b>CLAUDE.md</b> (1장). 반복 설명은 안내서에. 단, 길�
 $$('#pickBtns .btn').forEach(b=>b.onclick=()=>{$$('#pickBtns .btn').forEach(x=>x.classList.remove('primary'));b.classList.add('primary');const o=$('#pickOut');o.innerHTML='추천: '+picks[+b.dataset.p];o.classList.add('flash');setTimeout(()=>o.classList.remove('flash'),400);});
 
 /* ===== CH0: 주석 링크 ===== */
-$$('a.fnref').forEach(a=>a.onclick=e=>{e.preventDefault();const t=$('#'+a.dataset.fn);if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),1200);}});
+$$('a.fnref').forEach(a=>a.onclick=e=>{e.preventDefault();const t=$('#'+a.dataset.fn);if(t){if(t.tagName==='DETAILS')t.open=true;t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),1200);}});
 
 /* ===== CH0: 정신 모델 모션 그래픽 ===== */
 (function(){
@@ -335,6 +335,8 @@ chs.forEach(c=>{const e=c.querySelector('.eyebrow');if(e&&c.dataset.level){const
     st.classList.add('live');})
   .catch(()=>{});
 })();
+/* v1.3.5: 배울 수 있는 것 모두 펼치기 */
+(function(){const b=document.getElementById('learnAll');if(!b)return;b.onclick=()=>{const ds=[...document.querySelectorAll('.lc-more')];const open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);b.textContent=open?'모두 접기':'모두 펼치기';};})();
 /* start */
 const h0=location.hash,m=h0.match(/^#ch(\d+)/);show(m?+m[1]:0);if(!m&&h0.length>1){try{history.replaceState(null,'',h0);}catch(e){}setTimeout(()=>goAnchor(decodeURIComponent(h0.slice(1))),60);}
 })();
